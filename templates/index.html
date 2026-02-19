@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Parameter Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            width: 80%;
+            max-width: 600px;
+            text-align: center;
+        }
+        h1 { margin-bottom: 1.5rem; }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .stat-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1rem;
+            border-radius: 10px;
+        }
+        .stat-label { font-size: 0.9rem; opacity: 0.8; }
+        .stat-value { font-size: 1.2rem; font-weight: bold; margin-top: 0.5rem; }
+        .footer { margin-top: 2rem; font-size: 0.8rem; opacity: 0.6; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Assignment 1 Dashboard</h1>
+        <p>Probability Density Function Parameter Estimation</p>
+        
+        <div class="stat-grid">
+            <div class="stat-card">
+                <div class="stat-label">Roll Number</div>
+                <div class="stat-value">{{ results.roll_number }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">a_r</div>
+                <div class="stat-value">{{ "%.4f"|format(results.a_r) }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">b_r</div>
+                <div class="stat-value">{{ "%.4f"|format(results.b_r) }}</div>
+            </div>
+        </div>
+
+        <h2 style="margin-top: 2rem;">Learned Parameters</h2>
+        <div class="stat-grid">
+            <div class="stat-card">
+                <div class="stat-label">Lambda (&lambda;)</div>
+                <div class="stat-value">{{ "%.8f"|format(results.lambda) }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Mu (&mu;)</div>
+                <div class="stat-value">{{ "%.8f"|format(results.mu) }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">C</div>
+                <div class="stat-value">{{ "%.8f"|format(results.c) }}</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Data source: India Air Quality (city_day.csv) | NO2 Feature
+        </div>
+    </div>
+</body>
+</html>
